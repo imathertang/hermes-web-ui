@@ -57,6 +57,10 @@ function getNpmBin() {
 }
 
 function getCliBin() {
+  const scriptPath = process.argv[1]
+  if (scriptPath) {
+    return scriptPath
+  }
   return join(getNodeBinDir(), process.platform === 'win32' ? 'hermes-web-ui.cmd' : 'hermes-web-ui')
 }
 
